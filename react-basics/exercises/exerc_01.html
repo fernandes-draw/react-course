@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev@8.6.4/dayjs.js"></script>
+
+    <script type="text/babel">
+      const button = <button>Place your order</button>;
+      const paragraph = <p>Cotton socks</p>;
+      const socksPrice = 10;
+      const t_shirtsPrice = 8;
+      const productCost = 1 * socksPrice + 2 * t_shirtsPrice;
+      const shippingCost = 5;
+      const totalCost = productCost + shippingCost;
+      const today = dayjs().format("MMMM D");
+      const hour = <p>Current time: {dayjs().format("HH:mm:ss")};</p>;
+
+      /*
+      const div = (
+        <div>
+          <div>{paragraph}</div>
+          <div>Socks: ${socksPrice}</div>
+          <br />
+          <div>{button}</div>
+          </div>
+          );
+          */
+
+      const div = (
+        <div>
+          <div>Today is {today}</div>
+          <div>Current time: {hour}</div>
+          <div>Product cost: ${productCost}</div>
+          <div>Shipping cost: ${shippingCost}</div>
+          <div>Total cost: ${totalCost}</div>
+          {button}
+        </div>
+      );
+
+      /*const log = console.log(hour);*/
+
+      const container = document.querySelector(".js-container");
+      const root = ReactDOM.createRoot(container);
+
+      setInterval(() => {
+        const hour = <p>Current time: {dayjs().format("HH:mm:ss")};</p>;
+        root.render(hour);
+      }, 1000);
+    </script>
+  </body>
+</html>
